@@ -1,5 +1,5 @@
 /* Europa 2026: el ayudante que el teléfono deja corriendo. Guarda una copia para abrir sin conexión y muestra los avisos. */
-const V = "eu26-8fb5848482", BASE = ["./", "manifest.webmanifest", "icono-192.png", "icono-512.png", "icono-180.png"];
+const V = "eu26-4f98eacb66", BASE = ["./", "manifest.webmanifest", "icono-192.png", "icono-512.png", "icono-180.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {
@@ -10,7 +10,7 @@ self.addEventListener("fetch", (e) => {
 });
 self.addEventListener("push", (e) => {
   let m = {}; try { m = e.data ? e.data.json() : {}; } catch (x) { m = {}; }
-  const t = typeof m.t === "string" && m.t ? m.t : "Europa 2026";
+  const t = typeof m.t === "string" && m.t ? m.t : "Eurotrip 2026";
   e.waitUntil(self.registration.showNotification(t, { body: typeof m.b === "string" && m.b ? m.b : "Toca para abrir la app del viaje.", tag: typeof m.tag === "string" ? m.tag : "aviso", icon: "icono-192.png", lang: "es", data: { go: /^[a-z]{1,12}$/.test(m.go || "") ? m.go : "hoy" } }));
 });
 self.addEventListener("notificationclick", (e) => {
