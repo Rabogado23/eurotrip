@@ -1,0 +1,31 @@
+{
+ "name": "Eurotrip 2026",
+ "short_name": "Eurotrip",
+ "description": "El viaje de la familia a Europa: plan, boletos, ideas y avisos.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "lang": "es-MX",
+ "background_color": "#F1E3C2",
+ "theme_color": "#F1E3C2",
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-m-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
