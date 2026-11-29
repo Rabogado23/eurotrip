@@ -1,5 +1,5 @@
 /* Europa 2026: el ayudante que el teléfono deja corriendo. Guarda una copia para abrir sin conexión y muestra los avisos. */
-const V = "eu26-a87a1963fe", BASE = ["./", "manifest.webmanifest", "icono-192.png", "icono-512.png", "icono-180.png"];
+const V = "eu26-6e137ae25f", BASE = ["./", "manifest.webmanifest", "icono-192.png", "icono-512.png", "icono-180.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V && k !== "eu26-numero").map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {
