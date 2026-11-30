@@ -1,11 +1,12 @@
 /* Europa 2026: el ayudante que el teléfono deja corriendo. Guarda una copia para abrir sin conexión y muestra los avisos. */
-const V = "eu26-cc402bc671", BASE = ["./", "manifest.webmanifest", "icono-192.png", "icono-512.png", "icono-180.png"];
+const V = "eu26-a1e240b5ed", BASE = ["./", "manifest.webmanifest", "icono-192.png", "icono-512.png", "icono-180.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(BASE)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V && k !== "eu26-numero").map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V && k !== "eu26-numero" && k !== "eu26-guias").map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;   /* lo del servidor de Google y el clima no pasa por aquí */
   if (r.mode === "navigate") { e.respondWith(fetch(r).then((res) => { if (res.ok) { const copia = res.clone(); caches.open(V).then((c) => c.put("./", copia)); } return res; }).catch(() => caches.match("./"))); return; }
+  if (/[/]guias[/]uay[a-z]+[0-9a-f]{6}[.]txt$/.test(u.pathname)) { e.respondWith(caches.open("eu26-guias").then((c) => c.match(r).then((x) => x || fetch(r).then((res) => { if (res.ok) c.put(r, res.clone()); return res; })))); return; }
   e.respondWith(caches.match(r, { ignoreSearch: true }).then((c) => c || fetch(r)));
 });
 self.addEventListener("push", (e) => {
